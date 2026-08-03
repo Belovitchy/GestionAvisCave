@@ -21,12 +21,12 @@ public class Avis {
     @Id
     private String id;
 
-    @Field(name = "note")
     private int note;
 
     @Field(name = "commentary")
     private String commentaire;
 
-    @Field(name = "date")
     private LocalDateTime date;
+
+    private Client client;
 }
