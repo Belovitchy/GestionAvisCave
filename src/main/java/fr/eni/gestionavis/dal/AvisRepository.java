@@ -1,7 +1,24 @@
 package fr.eni.gestionavis.dal;
 
 import fr.eni.gestionavis.bo.Avis;
+import fr.eni.gestionavis.bo.vin.Bouteille;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.repository.query.Param;
+
+import java.time.LocalDateTime;
+import java.util.List;
 
 public interface AvisRepository extends MongoRepository<Avis, String> {
+
+    List<Avis> findByNoteLessThan(@Param("note") int note);
+
+    List<Avis> findByNoteGreaterThan(@Param("note") int note);
+
+    List<Avis> findByBouteille(@Param("bouteille")Bouteille bouteille);
+
+    List<Avis> findByClientPseudo(@Param("pseudo") String pseudo);
+
+    List<Avis> findByClientQuantiteCommandeeGreaterThan(@Param("qte") int qte);
+
+    List<Avis> findByDateBetween(@Param("deb")LocalDateTime deb, @Param("fin")LocalDateTime fin);
 }
