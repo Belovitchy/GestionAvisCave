@@ -1,7 +1,7 @@
 #Data Source
 spring:
   mongodb:
-    uri: mongodb://sa:Passw0rd@localhost:27017/Gestion_Avis?authSource=admin
+    uri: mongodb://sa:Passw0rd@localhost:27017/Gestion_Avis_bis?authSource=admin
 
 #Log
 logging:

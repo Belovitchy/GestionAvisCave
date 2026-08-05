@@ -3,9 +3,9 @@ package fr.eni.gestionavis.bo.requetes;
 import fr.eni.gestionavis.bo.Avis;
 import fr.eni.gestionavis.bo.Client;
 import fr.eni.gestionavis.bo.vin.Bouteille;
-import fr.eni.gestionavis.bo.vin.BouteilleId;
 import fr.eni.gestionavis.dal.AvisRepository;
 import fr.eni.gestionavis.dal.BouteilleRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -16,6 +16,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Slf4j
 @SpringBootTest
 public class DataPourRequetes {
 
@@ -31,38 +32,30 @@ public class DataPourRequetes {
 
         listeBouteilles.add(Bouteille
                 .builder()
-                .id(BouteilleId
-                        .builder()
-                        .idBouteille(18298)
-                        .idRegion(3)
-                        .idCouleur(1)
-                        .build())
+                .idBouteille(18298)
+                .idRegion(3)
+                .idCouleur(1)
                 .nom("Vin ENI Edition")
                 .build());
 
         listeBouteilles.add(Bouteille
                 .builder()
-                .id(BouteilleId
-                        .builder()
-                        .idBouteille(1298)
-                        .idRegion(3)
-                        .idCouleur(2)
-                        .build())
+                .idBouteille(1298)
+                .idRegion(3)
+                .idCouleur(2)
                 .nom("Vin ENI Service")
                 .build());
 
         listeBouteilles.add(Bouteille
                 .builder()
-                .id(BouteilleId
-                        .builder()
-                        .idBouteille(1999)
-                        .idRegion(2)
-                        .idCouleur(3)
-                        .build())
+                .idBouteille(1999)
+                .idRegion(2)
+                .idCouleur(3)
                 .nom("Vin ENI Ecole")
                 .build());
 
         listeBouteilles.forEach(b -> {
+            log.info("Bouteille utilisée pour DBRef : {}", b);
             bouteilleRepository.save(b);
         });
     }
@@ -118,6 +111,7 @@ public class DataPourRequetes {
                         .build();
                 // Sauvegarde de Avis
                 avisRepository.save(avis);
+                log.info("Bouteille utilisée pour DBRef : {}", b);
                 // incrémenter la date
                 ldf = ldf.plusDays(10);
             }

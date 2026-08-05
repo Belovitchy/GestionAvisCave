@@ -17,6 +17,7 @@ public interface AvisRepository extends MongoRepository<Avis, String> {
     List<Avis> findByNoteGreaterThan(@Param("note") int note);
 
     List<Avis> findByBouteille(@Param("bouteille")Bouteille bouteille);
+    List<Avis> findByBouteilleIdBouteille(@Param("idBouteille")Integer idBouteille);
 
     List<Avis> findByClientPseudo(@Param("pseudo") String pseudo);
 

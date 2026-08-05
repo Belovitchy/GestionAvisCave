@@ -2,7 +2,6 @@ package fr.eni.gestionavis.bo.requetes;
 
 import fr.eni.gestionavis.bo.Avis;
 import fr.eni.gestionavis.bo.vin.Bouteille;
-import fr.eni.gestionavis.bo.vin.BouteilleId;
 import fr.eni.gestionavis.dal.AvisRepository;
 import fr.eni.gestionavis.dal.BouteilleRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -51,14 +50,32 @@ public class TestRequetes {
 
     @Test
     public void test_findByBouteille(){
-        BouteilleId id = BouteilleId.builder()
+        Bouteille bout = Bouteille.builder()
                 .idBouteille(1999).idRegion(2).idCouleur(3).build();
-        final Optional<Bouteille> opt = bouteilleRepository.findById(id);
+        final Optional<Bouteille> opt = bouteilleRepository.findById(bout.getIdBouteille());
         assertThat(opt).isPresent();
         Bouteille bouteilleDB =opt.get();
 
         List<Avis> avisBouteille = avisRepository.findByBouteille(bouteilleDB);
         assertThat(avisBouteille).isNotNull();
+        assertThat(avisBouteille).isNotEmpty();
+        assertThat(avisBouteille.size()).isGreaterThan(1);
+        log.info("nbr avis pour la bouteille (" + bouteilleDB.toString()+"): "+avisBouteille.size());
+        log.info((avisBouteille.toString()));
+    }
+
+    @Test
+    public void test_findByBouteilleIdBouteille(){
+        Bouteille bout = Bouteille.builder()
+                .idBouteille(1999).idRegion(2).idCouleur(3).build();
+        final Optional<Bouteille> opt = bouteilleRepository.findById(bout.getIdBouteille());
+        assertThat(opt).isPresent();
+        Bouteille bouteilleDB =opt.get();
+        log.info(bouteilleDB.toString());
+
+        List<Avis> avisBouteille = avisRepository.findByBouteilleIdBouteille(bouteilleDB.getIdBouteille());
+        assertThat(avisBouteille).isNotNull();
+        log.info("nbr avis pour la bouteille (" + bouteilleDB.toString()+"): "+avisBouteille.size());
         assertThat(avisBouteille).isNotEmpty();
         assertThat(avisBouteille.size()).isGreaterThan(1);
         log.info("nbr avis pour la bouteille (" + bouteilleDB.toString()+"): "+avisBouteille.size());
